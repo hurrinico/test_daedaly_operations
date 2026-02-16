@@ -1,0 +1,43 @@
+<odoo>
+    <!-- Tree view specifica per le Purchase Order Lines richiesta dai requisiti -->
+    <record id="view_purchase_order_line_project_tree" model="ir.ui.view">
+        <field name="name">purchase.order.line.project.tree</field>
+        <field name="model">purchase.order.line</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="partner_id" string="Fornitore"/>
+                <field name="order_id" string="Riferimento PO"/>
+                <field name="product_id"/>
+                <field name="price_unit"/>
+                <field name="product_qty" string="Qty"/>
+                <field name="price_subtotal" string="Amount Untaxed"/>
+                <field name="analytic_distribution" widget="analytic_distribution" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Ereditarietà vista Progetto per inserire gli Smart Buttons -->
+    <record id="edit_project_inherit_purchase_smart_buttons" model="ir.ui.view">
+        <field name="name">project.project.form.inherit.project1</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_analytic_lines_custom" 
+                        type="object"
+                        class="oe_stat_button" 
+                        icon="fa-flask" 
+                        invisible="not analytic_account_id">
+                    <field name="analytic_line_count" widget="statinfo" string="Analytic Lines"/>
+                </button>
+                <button name="action_view_purchase_order_lines_custom" 
+                        type="object"
+                        class="oe_stat_button" 
+                        icon="fa-shopping-cart" 
+                        invisible="not analytic_account_id">
+                    <field name="purchase_line_count" widget="statinfo" string="Purchase Lines"/>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>
